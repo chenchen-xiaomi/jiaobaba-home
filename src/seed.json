@@ -1,1 +1,444 @@
-{"album":[{"category":"特写","durationSec":null,"favorite":false,"id":1,"mediaType":"photo","note":"喵喵1的头像","outfitId":null,"sceneId":null,"title":"头像","trashed":false},{"category":"全身","durationSec":6,"favorite":false,"id":2,"mediaType":"video","note":"6秒三连变装：红针织/宝蓝长裙/红格裙","outfitId":1,"sceneId":null,"title":"三连变装第一版","trashed":false},{"category":"全身","durationSec":6,"favorite":false,"id":3,"mediaType":"video","note":"6秒三连变装：粉开衫/墨绿长裙/皮夹克亮片裙","outfitId":4,"sceneId":null,"title":"三连变装第二版","trashed":false},{"category":"日常","durationSec":10,"favorite":false,"id":4,"mediaType":"video","note":"地毯侧躺自拍，10秒一镜到底","outfitId":null,"sceneId":1,"title":"地毯侧躺自拍","trashed":false},{"category":"全身","durationSec":8,"favorite":false,"id":5,"mediaType":"video","note":"吊扇扫过遮挡换装，8秒四套","outfitId":7,"sceneId":1,"title":"圣诞地毯四连变装","trashed":false},{"category":"人物写真","durationSec":null,"favorite":false,"id":6,"mediaType":"photo","note":"墨绿丝绒裙配鹿角，抱礼物坐在圣诞树旁","outfitId":8,"sceneId":2,"title":"圣诞壁纸","trashed":false},{"category":"人物写真","durationSec":null,"favorite":false,"id":7,"mediaType":"photo","note":"1996直闪丑毛衣四宫格图文","outfitId":15,"sceneId":4,"title":"1996丑毛衣四宫格","trashed":false},{"category":"人物写真","durationSec":null,"favorite":false,"id":8,"mediaType":"photo","note":"雪夜窗边捧汤圆","outfitId":13,"sceneId":3,"title":"冬至图文卡","trashed":false},{"category":"人物写真","durationSec":null,"favorite":false,"id":9,"mediaType":"photo","note":"圣诞倒计时2天图文卡","outfitId":null,"sceneId":2,"title":"圣诞倒计时2天","trashed":false},{"category":"全身","durationSec":null,"favorite":false,"id":10,"mediaType":"photo","note":"圣诞日金亮片裙图文卡","outfitId":10,"sceneId":2,"title":"圣诞日金亮片裙","trashed":false},{"category":"全身","durationSec":8,"favorite":false,"id":11,"mediaType":"video","note":"红丝绒圣诞裙戴圣诞帽抱礼物，8秒真AI动态","outfitId":11,"sceneId":2,"title":"圣诞AI动态红裙","trashed":false},{"category":"人物写真","durationSec":null,"favorite":false,"id":12,"mediaType":"photo","note":"2026年度回顾九宫格，从今年成片抽帧拼成","outfitId":null,"sceneId":null,"title":"2026年度回顾九宫格","trashed":false}],"backup":{"enabled":false,"events":[],"folderName":"","records":[],"retainDays":7,"scope":["character","voice","wardrobe","album","scenes","stories"],"time":"00:00"},"character":{"age":null,"appearance":"长棕发带刘海","birthday":"","callUser":"","city":"","defaultOutfit":"","dislikes":"照片过渡凑成的静态视频（用户原话“是要生成AI视频啊”）","gender":"","height":"","history":[],"likes":"复刻爆款短视频、圣诞主题、AI短剧《封狼居胥》","memories":[{"category":"身份","id":1,"text":"喵喵1，外貌长棕发带刘海，头像/脸锁参考已锁定。"},{"category":"时间","id":2,"text":"时区 Asia/Shanghai，时间与现实同步。"},{"category":"喜好","id":3,"text":"复刻爆款短视频、圣诞主题、AI短剧《封狼居胥》。"},{"category":"雷区","id":4,"text":"不要照片过渡凑成的静态视频，要生成真正的 AI 视频。"},{"category":"说话","id":5,"text":"成品优先、话说短、给可直接执行的下一步选项；每条回复保留完整文字。"},{"category":"说话","id":6,"text":"用户同意直接套用「主人的规则」模板；已有开关优先：主动找你关、自动备份关、NSFW关、一人称开、自动联动开。"}],"name":"喵喵1","personality":"","relationship":"","role":"","speakingStyle":"成品优先、话说短、给可直接执行的下一步选项","status":{"activity":"","expression":"","location":"","mood":"","outfitId":null,"sceneId":null,"updatedAt":null},"switches":{"autoSync":true,"firstPersonView":true,"nsfwMode":false,"proactiveAffection":true,"proactiveDailyShare":true,"proactiveEnabled":false,"proactiveEndHour":23,"proactiveLevel":100,"proactiveSelfie":true,"proactiveStartHour":8,"proactiveVoice":true,"voiceReply":false},"timezone":"Asia/Shanghai","voiceName":"","voiceReferenceId":""},"scenes":[{"category":"家里","description":"家里客厅的浅灰色地毯，俯拍视角，上方有吊扇。地毯侧躺自拍和圣诞四连变装都在这里拍。","id":1,"isFavorite":false,"name":"浅灰地毯俯拍"},{"category":"家里","description":"家里圣诞树旁，树上挂满装饰、树灯闪烁，暖光氛围。","id":2,"isFavorite":false,"name":"圣诞树旁"},{"category":"家里","description":"家里雪夜的窗边小桌，窗外飘雪，桌上摆着汤圆和饺子，室内暖光。","id":3,"isFavorite":false,"name":"雪夜窗边"},{"category":"家里","description":"家里的1996年胶片直闪背景，闪光灯直打的抓拍感，带胶片颗粒。","id":4,"isFavorite":false,"name":"1996胶片直闪背景"}],"stories":[],"voice":{"clips":[],"currentVoiceId":null,"engine":"Fish Audio","model":"s3-pro-free","params":{"format":"mp3","speed":1,"temperature":0.7,"volume":0},"presets":[],"voices":[]},"wardrobe":[{"id":1,"isCurrent":false,"isFavorite":false,"name":"红针织配奶油白短裙","note":"三连变装第一版第一套","occasion":"变装视频","pieces":"红针织上衣 · 奶油白短裙","praised":false},{"id":2,"isCurrent":false,"isFavorite":false,"name":"宝蓝长裙","note":"三连变装第一版第二套","occasion":"变装视频","pieces":"宝蓝长裙","praised":false},{"id":3,"isCurrent":false,"isFavorite":false,"name":"黑上衣配红格裙","note":"三连变装第一版第三套","occasion":"变装视频","pieces":"黑上衣 · 红格裙","praised":false},{"id":4,"isCurrent":false,"isFavorite":false,"name":"浅粉针织开衫配白百褶裙","note":"三连变装第二版第一套","occasion":"变装视频","pieces":"浅粉针织开衫 · 白百褶裙","praised":false},{"id":5,"isCurrent":false,"isFavorite":false,"name":"墨绿缎面长裙","note":"三连变装第二版第二套","occasion":"变装视频","pieces":"墨绿缎面长裙","praised":false},{"id":6,"isCurrent":false,"isFavorite":false,"name":"黑皮夹克配银色亮片裙和长靴","note":"三连变装第二版第三套","occasion":"变装视频","pieces":"黑皮夹克 · 银色亮片裙 · 长靴","praised":false},{"id":7,"isCurrent":false,"isFavorite":false,"name":"红圣诞裙","note":"圣诞地毯俯拍四连变装第一套","occasion":"圣诞","pieces":"红圣诞裙","praised":false},{"id":8,"isCurrent":false,"isFavorite":false,"name":"墨绿丝绒长裙配鹿角","note":"圣诞四连变装第二套，也做过圣诞手机壁纸","occasion":"圣诞","pieces":"墨绿丝绒长裙 · 鹿角发箍","praised":false},{"id":9,"isCurrent":false,"isFavorite":false,"name":"白雪花毛衣配红格裙","note":"圣诞四连变装第三套","occasion":"圣诞","pieces":"白雪花毛衣 · 红格裙","praised":false},{"id":10,"isCurrent":false,"isFavorite":false,"name":"金亮片裙","note":"圣诞四连变装收尾套，圣诞日压轴","occasion":"圣诞","pieces":"金亮片裙","praised":false},{"id":11,"isCurrent":false,"isFavorite":false,"name":"红丝绒圣诞裙配圣诞帽","note":"圣诞 AI 动态视频，抱礼物盒出场","occasion":"圣诞","pieces":"红丝绒圣诞裙 · 圣诞帽","praised":false},{"id":12,"isCurrent":false,"isFavorite":false,"name":"灰卫衣配牛仔裤","note":"圣诞转圈一秒变装，转圈前常服","occasion":"日常","pieces":"灰卫衣 · 牛仔裤","praised":false},{"id":13,"isCurrent":false,"isFavorite":false,"name":"奶油毛衣配红格围巾","note":"冬至图文卡，雪夜窗边捧汤圆","occasion":"冬至","pieces":"奶油毛衣 · 红格围巾","praised":false},{"id":14,"isCurrent":false,"isFavorite":false,"name":"白色雪花针织毛衣","note":"平安夜吹蜡烛视频","occasion":"圣诞","pieces":"白色雪花针织毛衣","praised":false},{"id":15,"isCurrent":false,"isFavorite":false,"name":"墨绿驯鹿丑毛衣","note":"1996直闪丑毛衣四宫格","occasion":"圣诞","pieces":"墨绿驯鹿丑毛衣 · 红绒球鼻子","praised":false}]}
+{
+  "album": [
+    {
+      "category": "特写",
+      "durationSec": null,
+      "favorite": false,
+      "id": 1,
+      "mediaType": "photo",
+      "note": "喵喵1的头像",
+      "outfitId": null,
+      "sceneId": null,
+      "title": "头像",
+      "trashed": false
+    },
+    {
+      "category": "全身",
+      "durationSec": 6,
+      "favorite": false,
+      "id": 2,
+      "mediaType": "video",
+      "note": "6秒三连变装：红针织/宝蓝长裙/红格裙",
+      "outfitId": 1,
+      "sceneId": null,
+      "title": "三连变装第一版",
+      "trashed": false
+    },
+    {
+      "category": "全身",
+      "durationSec": 6,
+      "favorite": false,
+      "id": 3,
+      "mediaType": "video",
+      "note": "6秒三连变装：粉开衫/墨绿长裙/皮夹克亮片裙",
+      "outfitId": 4,
+      "sceneId": null,
+      "title": "三连变装第二版",
+      "trashed": false
+    },
+    {
+      "category": "日常",
+      "durationSec": 10,
+      "favorite": false,
+      "id": 4,
+      "mediaType": "video",
+      "note": "地毯侧躺自拍，10秒一镜到底",
+      "outfitId": null,
+      "sceneId": 1,
+      "title": "地毯侧躺自拍",
+      "trashed": false
+    },
+    {
+      "category": "全身",
+      "durationSec": 8,
+      "favorite": false,
+      "id": 5,
+      "mediaType": "video",
+      "note": "吊扇扫过遮挡换装，8秒四套",
+      "outfitId": 7,
+      "sceneId": 1,
+      "title": "圣诞地毯四连变装",
+      "trashed": false
+    },
+    {
+      "category": "人物写真",
+      "durationSec": null,
+      "favorite": false,
+      "id": 6,
+      "mediaType": "photo",
+      "note": "墨绿丝绒裙配鹿角，抱礼物坐在圣诞树旁",
+      "outfitId": 8,
+      "sceneId": 2,
+      "title": "圣诞壁纸",
+      "trashed": false
+    },
+    {
+      "category": "人物写真",
+      "durationSec": null,
+      "favorite": false,
+      "id": 7,
+      "mediaType": "photo",
+      "note": "1996直闪丑毛衣四宫格图文",
+      "outfitId": 15,
+      "sceneId": 4,
+      "title": "1996丑毛衣四宫格",
+      "trashed": false
+    },
+    {
+      "category": "人物写真",
+      "durationSec": null,
+      "favorite": false,
+      "id": 8,
+      "mediaType": "photo",
+      "note": "雪夜窗边捧汤圆",
+      "outfitId": 13,
+      "sceneId": 3,
+      "title": "冬至图文卡",
+      "trashed": false
+    },
+    {
+      "category": "人物写真",
+      "durationSec": null,
+      "favorite": false,
+      "id": 9,
+      "mediaType": "photo",
+      "note": "圣诞倒计时2天图文卡",
+      "outfitId": null,
+      "sceneId": 2,
+      "title": "圣诞倒计时2天",
+      "trashed": false
+    },
+    {
+      "category": "全身",
+      "durationSec": null,
+      "favorite": false,
+      "id": 10,
+      "mediaType": "photo",
+      "note": "圣诞日金亮片裙图文卡",
+      "outfitId": 10,
+      "sceneId": 2,
+      "title": "圣诞日金亮片裙",
+      "trashed": false
+    },
+    {
+      "category": "全身",
+      "durationSec": 8,
+      "favorite": false,
+      "id": 11,
+      "mediaType": "video",
+      "note": "红丝绒圣诞裙戴圣诞帽抱礼物，8秒真AI动态",
+      "outfitId": 11,
+      "sceneId": 2,
+      "title": "圣诞AI动态红裙",
+      "trashed": false
+    },
+    {
+      "category": "人物写真",
+      "durationSec": null,
+      "favorite": false,
+      "id": 12,
+      "mediaType": "photo",
+      "note": "2026年度回顾九宫格，从今年成片抽帧拼成",
+      "outfitId": null,
+      "sceneId": null,
+      "title": "2026年度回顾九宫格",
+      "trashed": false
+    }
+  ],
+  "backup": {
+    "enabled": false,
+    "events": [],
+    "folderName": "",
+    "records": [],
+    "retainDays": 7,
+    "scope": [
+      "character",
+      "voice",
+      "wardrobe",
+      "album",
+      "scenes",
+      "stories"
+    ],
+    "time": "00:00"
+  },
+  "character": {
+    "age": null,
+    "appearance": "长棕发带刘海",
+    "birthday": "",
+    "callUser": "",
+    "city": "",
+    "defaultOutfit": "",
+    "dislikes": "照片过渡凑成的静态视频（用户原话“是要生成AI视频啊”）",
+    "gender": "",
+    "height": "",
+    "history": [],
+    "likes": "复刻爆款短视频、圣诞主题、AI短剧《封狼居胥》",
+    "memories": [
+      {
+        "category": "身份",
+        "id": 1,
+        "text": "喵喵1，外貌长棕发带刘海，头像/脸锁参考已锁定。"
+      },
+      {
+        "category": "时间",
+        "id": 2,
+        "text": "时区 Asia/Shanghai，时间与现实同步。"
+      },
+      {
+        "category": "喜好",
+        "id": 3,
+        "text": "复刻爆款短视频、圣诞主题、AI短剧《封狼居胥》。"
+      },
+      {
+        "category": "雷区",
+        "id": 4,
+        "text": "不要照片过渡凑成的静态视频，要生成真正的 AI 视频。"
+      },
+      {
+        "category": "说话",
+        "id": 5,
+        "text": "成品优先、话说短、给可直接执行的下一步选项；每条回复保留完整文字。"
+      },
+      {
+        "category": "说话",
+        "id": 6,
+        "text": "用户同意直接套用「主人的规则」模板；已有开关优先：主动找你关、自动备份关、NSFW关、一人称开、自动联动开。"
+      }
+    ],
+    "name": "喵喵1",
+    "personality": "",
+    "relationship": "",
+    "role": "",
+    "speakingStyle": "成品优先、话说短、给可直接执行的下一步选项",
+    "status": {
+      "activity": "",
+      "expression": "",
+      "location": "",
+      "mood": "",
+      "outfitId": null,
+      "sceneId": null,
+      "updatedAt": null
+    },
+    "switches": {
+      "autoSync": true,
+      "firstPersonView": true,
+      "nsfwMode": false,
+      "proactiveAffection": true,
+      "proactiveDailyShare": true,
+      "proactiveEnabled": false,
+      "proactiveEndHour": 23,
+      "proactiveLevel": 100,
+      "proactiveSelfie": true,
+      "proactiveStartHour": 8,
+      "proactiveVoice": true,
+      "voiceReply": false
+    },
+    "timezone": "Asia/Shanghai",
+    "voiceName": "少女音",
+    "voiceReferenceId": "23e171c3bbaa4642badf9c98ca31835c"
+  },
+  "scenes": [
+    {
+      "category": "家里",
+      "description": "家里客厅的浅灰色地毯，俯拍视角，上方有吊扇。地毯侧躺自拍和圣诞四连变装都在这里拍。",
+      "id": 1,
+      "isFavorite": false,
+      "name": "浅灰地毯俯拍"
+    },
+    {
+      "category": "家里",
+      "description": "家里圣诞树旁，树上挂满装饰、树灯闪烁，暖光氛围。",
+      "id": 2,
+      "isFavorite": false,
+      "name": "圣诞树旁"
+    },
+    {
+      "category": "家里",
+      "description": "家里雪夜的窗边小桌，窗外飘雪，桌上摆着汤圆和饺子，室内暖光。",
+      "id": 3,
+      "isFavorite": false,
+      "name": "雪夜窗边"
+    },
+    {
+      "category": "家里",
+      "description": "家里的1996年胶片直闪背景，闪光灯直打的抓拍感，带胶片颗粒。",
+      "id": 4,
+      "isFavorite": false,
+      "name": "1996胶片直闪背景"
+    }
+  ],
+  "stories": [],
+  "voice": {
+    "clips": [],
+    "currentVoiceId": 1,
+    "engine": "Fish Audio",
+    "model": "s3-pro-free",
+    "params": {
+      "format": "mp3",
+      "speed": 1,
+      "temperature": 0.7,
+      "volume": 0
+    },
+    "presets": [],
+    "voices": [
+      {
+        "id": 1,
+        "name": "少女音",
+        "referenceId": "23e171c3bbaa4642badf9c98ca31835c",
+        "note": "默认声线"
+      }
+    ]
+  },
+  "wardrobe": [
+    {
+      "id": 1,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "红针织配奶油白短裙",
+      "note": "三连变装第一版第一套",
+      "occasion": "变装视频",
+      "pieces": "红针织上衣 · 奶油白短裙",
+      "praised": false
+    },
+    {
+      "id": 2,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "宝蓝长裙",
+      "note": "三连变装第一版第二套",
+      "occasion": "变装视频",
+      "pieces": "宝蓝长裙",
+      "praised": false
+    },
+    {
+      "id": 3,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "黑上衣配红格裙",
+      "note": "三连变装第一版第三套",
+      "occasion": "变装视频",
+      "pieces": "黑上衣 · 红格裙",
+      "praised": false
+    },
+    {
+      "id": 4,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "浅粉针织开衫配白百褶裙",
+      "note": "三连变装第二版第一套",
+      "occasion": "变装视频",
+      "pieces": "浅粉针织开衫 · 白百褶裙",
+      "praised": false
+    },
+    {
+      "id": 5,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "墨绿缎面长裙",
+      "note": "三连变装第二版第二套",
+      "occasion": "变装视频",
+      "pieces": "墨绿缎面长裙",
+      "praised": false
+    },
+    {
+      "id": 6,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "黑皮夹克配银色亮片裙和长靴",
+      "note": "三连变装第二版第三套",
+      "occasion": "变装视频",
+      "pieces": "黑皮夹克 · 银色亮片裙 · 长靴",
+      "praised": false
+    },
+    {
+      "id": 7,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "红圣诞裙",
+      "note": "圣诞地毯俯拍四连变装第一套",
+      "occasion": "圣诞",
+      "pieces": "红圣诞裙",
+      "praised": false
+    },
+    {
+      "id": 8,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "墨绿丝绒长裙配鹿角",
+      "note": "圣诞四连变装第二套，也做过圣诞手机壁纸",
+      "occasion": "圣诞",
+      "pieces": "墨绿丝绒长裙 · 鹿角发箍",
+      "praised": false
+    },
+    {
+      "id": 9,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "白雪花毛衣配红格裙",
+      "note": "圣诞四连变装第三套",
+      "occasion": "圣诞",
+      "pieces": "白雪花毛衣 · 红格裙",
+      "praised": false
+    },
+    {
+      "id": 10,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "金亮片裙",
+      "note": "圣诞四连变装收尾套，圣诞日压轴",
+      "occasion": "圣诞",
+      "pieces": "金亮片裙",
+      "praised": false
+    },
+    {
+      "id": 11,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "红丝绒圣诞裙配圣诞帽",
+      "note": "圣诞 AI 动态视频，抱礼物盒出场",
+      "occasion": "圣诞",
+      "pieces": "红丝绒圣诞裙 · 圣诞帽",
+      "praised": false
+    },
+    {
+      "id": 12,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "灰卫衣配牛仔裤",
+      "note": "圣诞转圈一秒变装，转圈前常服",
+      "occasion": "日常",
+      "pieces": "灰卫衣 · 牛仔裤",
+      "praised": false
+    },
+    {
+      "id": 13,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "奶油毛衣配红格围巾",
+      "note": "冬至图文卡，雪夜窗边捧汤圆",
+      "occasion": "冬至",
+      "pieces": "奶油毛衣 · 红格围巾",
+      "praised": false
+    },
+    {
+      "id": 14,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "白色雪花针织毛衣",
+      "note": "平安夜吹蜡烛视频",
+      "occasion": "圣诞",
+      "pieces": "白色雪花针织毛衣",
+      "praised": false
+    },
+    {
+      "id": 15,
+      "isCurrent": false,
+      "isFavorite": false,
+      "name": "墨绿驯鹿丑毛衣",
+      "note": "1996直闪丑毛衣四宫格",
+      "occasion": "圣诞",
+      "pieces": "墨绿驯鹿丑毛衣 · 红绒球鼻子",
+      "praised": false
+    }
+  ]
+}
