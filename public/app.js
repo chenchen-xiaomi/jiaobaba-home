@@ -1,8 +1,8 @@
 'use strict';
 /* 七个模块共享一份 state，任何模块改动后整站重拉，保证联动一致。 */
 const MODULES = [
-  ['character', '角色面板'], ['voice', '声音'], ['wardrobe', '衣橱'], ['album', '相册'],
-  ['scenes', '场景'], ['stories', '故事空间'], ['backup', '备份面板'],
+  ['character', '角色面板', '✦'], ['voice', '声音', '♪'], ['wardrobe', '衣橱', '❀'], ['album', '相册', '▦'],
+  ['scenes', '场景', '⌂'], ['stories', '故事空间', '✎'], ['backup', '备份面板', '⬢'],
 ];
 let state = null;
 let current = 'character';
@@ -19,8 +19,8 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = fal
 async function reload() { state = await api('GET', '/api/state'); render(); }
 
 function renderNav() {
-  $('#nav').innerHTML = MODULES.map(([k, label]) =>
-    `<button data-m="${k}" class="${k === current ? 'active' : ''}">${esc(state.character.name)}的${label}</button>`).join('');
+  $('#nav').innerHTML = MODULES.map(([k, label, ico]) =>
+    `<button data-m="${k}" class="${k === current ? 'active' : ''}"><span class="nav-ico" aria-hidden="true">${ico}</span>${esc(state.character.name)}的${label}</button>`).join('');
   document.querySelectorAll('#nav button').forEach((b) => b.onclick = () => { current = b.dataset.m; render(); });
   $('#brandName').textContent = state.character.name;
 }
