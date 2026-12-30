@@ -1439,3 +1439,70 @@ body.expanded #ring,body.expanded #idleOverlay,body.expanded #idleBackdrop{displ
   .switch-card input::after,.sync-card input::after,.row>input[type=checkbox]::after{width:17px;height:17px}
   .switch-card input:checked::after,.sync-card input:checked::after,.row>input[type=checkbox]:checked::after{transform:translateX(16px)}
 }
+
+/* ---- 角色面板顶部两卡溢出修复：一屏完整，行高卡高收紧 ---- */
+.stage-character-all{grid-template-rows:minmax(0,1.42fr) minmax(0,1fr)}
+.stage-character-all .replica-card{padding:13px 17px;min-height:0;overflow:hidden}
+.stage-character-all [data-panel="status"] .tz-pill{font-size:11px;padding:4px 10px}
+.stage-character-all [data-panel="status"] .btn.mini{min-height:28px;padding:3px 10px;font-size:12px}
+.stage-character-all .char-name{font-size:clamp(24px,2.4vw,30px);padding:1px 0 6px;line-height:1.1}
+.stage-character-all .char-main{flex:1;min-height:0;grid-template-columns:clamp(118px,12.5vw,158px) minmax(0,1fr);gap:18px;align-items:start}
+.stage-character-all .char-rows{min-height:0;justify-content:flex-start}
+.stage-character-all .status-row{min-height:clamp(24px,3.3dvh,31px);padding:2px 0;font-size:13px;gap:12px}
+.stage-character-all .status-row .pill-label{padding:2px 0;font-size:11.5px}
+.stage-character-all .ref-plus{width:27px;height:27px;border-radius:9px;font-size:15px}
+.stage-character-all .sync-card{margin-top:7px;padding:8px 13px;gap:10px;border-radius:13px;flex:0 0 auto}
+.stage-character-all .sync-card strong{font-size:13.5px}
+.stage-character-all .sync-card p{font-size:11.5px;line-height:1.35;margin:1px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-character-all .char-actions{flex:0 0 auto;padding-top:9px;position:relative;z-index:1}
+.stage-character-all .char-actions .btn{min-height:34px;padding:6px 16px;font-size:13px}
+[data-panel="proactive"] .sec-title{font-size:17px}
+[data-panel="proactive"] .row.spread{margin-top:5px;align-items:center}
+[data-panel="proactive"] .row.spread h2{font-size:16px}
+[data-panel="proactive"] .range{height:18px;margin:3px 0 0}
+[data-panel="proactive"] .chip-row{margin:3px 0 0;gap:6px}
+[data-panel="proactive"] .chip{min-height:26px;padding:3px 10px;font-size:12px}
+[data-panel="proactive"] .time-row{margin:6px 0;gap:8px;font-size:13px}
+[data-panel="proactive"] .time-row select{min-height:30px;padding:3px 8px;font-size:13px}
+[data-panel="proactive"] .switch-grid{gap:7px;margin:2px 0 7px}
+[data-panel="proactive"] .switch-card{flex-direction:row;justify-content:space-between;align-items:center;gap:5px;padding:7px 9px;border-radius:12px}
+[data-panel="proactive"] .switch-card>span{font-size:12px}
+[data-panel="proactive"]>p.dim{font-size:11.5px;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+[data-panel="proactive"] .inline-form{margin-top:auto;padding-top:8px;gap:8px}
+[data-panel="proactive"] .inline-form input{min-height:34px;font-size:13px}
+[data-panel="proactive"] .inline-form .btn{min-height:34px;padding:6px 14px;font-size:13px}
+[data-panel="proactive"] .inline-form + .row{margin-top:7px;flex:0 0 auto}
+[data-panel="proactive"] .inline-form + .row .btn{min-height:34px;padding:6px 14px;font-size:13px}
+[data-panel="proactive"] .inline-form + .row .dim{font-size:11.5px;line-height:1.4}
+/* 下排三卡同步收紧，配合上排增高仍一屏完整 */
+[data-panel="profile"] .param-row{padding:3px 0;font-size:12.5px}
+[data-panel="memories"] .mem-list .kv,[data-panel="history"] .mem-list .kv{padding:4px 0;font-size:12.5px}
+@media(max-width:820px){
+  .stage-character-all{grid-template-rows:minmax(0,1.25fr) minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.5fr)}
+  .stage-character-all .replica-card{padding:10px 12px}
+  .stage-character-all .char-main{grid-template-columns:clamp(84px,24vw,118px) minmax(0,1fr);gap:11px}
+  .stage-character-all .status-row{min-height:23px;font-size:11.5px}
+  .stage-character-all .sync-card{padding:6px 10px}
+  .stage-character-all .sync-card p{white-space:normal}
+  [data-panel="proactive"] .switch-card{padding:5px 6px}
+  [data-panel="proactive"] .switch-card>span{font-size:10.5px}
+}
+@media(max-height:860px){
+  .stage-character-all .replica-card{padding:10px 14px}
+  .stage-character-all .char-name{font-size:22px;padding-bottom:3px}
+  .stage-character-all .status-row{min-height:23px;font-size:12px}
+  .stage-character-all .sync-card{padding:6px 11px;margin-top:5px}
+  .stage-character-all .char-actions{padding-top:6px}
+  .stage-character-all .char-actions .btn{min-height:30px}
+  [data-panel="proactive"] .row.spread{margin-top:2px}
+  [data-panel="proactive"] .range{height:14px}
+  [data-panel="proactive"] .chip{min-height:23px}
+  [data-panel="proactive"] .time-row{margin:4px 0}
+  [data-panel="proactive"] .time-row select{min-height:26px}
+  [data-panel="proactive"] .switch-card{padding:5px 8px}
+  [data-panel="proactive"]>p.dim{-webkit-line-clamp:1}
+  [data-panel="proactive"] .inline-form{padding-top:5px}
+  [data-panel="proactive"] .inline-form input,[data-panel="proactive"] .inline-form .btn,
+  [data-panel="proactive"] .inline-form + .row .btn{min-height:30px}
+  [data-panel="profile"] .param-row{padding:2px 0;font-size:12px}
+}
