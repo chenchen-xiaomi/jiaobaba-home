@@ -430,8 +430,8 @@ function buildThemeBar() {
 }
 
 const RING = [
-  { key: 'status', no: '◉', title: '状态', h: 470, yOff: -30, wide: true },
-  { key: 'history', no: '◉', title: '状态足迹', h: 520, yOff: 60, wide: true },
+  { key: 'status', no: '◉', title: '状态', h: 440, yOff: -40, wide: true },
+  { key: 'history', no: '◉', title: '状态足迹', h: 470, yOff: 20, wide: true },
   { key: 'character', no: '01', title: '角色面板', h: 310, yOff: -100 },
   { key: 'voice', no: '02', title: '声音', h: 240, yOff: 80 },
   { key: 'wardrobe', no: '03', title: '衣橱', h: 320, yOff: 140 },
@@ -439,7 +439,7 @@ const RING = [
   { key: 'scenes', no: '05', title: '场景', h: 270, yOff: 70 },
   { key: 'stories', no: '06', title: '故事空间', h: 290, yOff: -90 },
   { key: 'backup', no: '07', title: '备份', h: 240, yOff: 130 },
-  { key: 'memory', no: '◉', title: '关联记忆', h: 520, yOff: -30, wide: true },
+  { key: 'memory', no: '◉', title: '关联记忆', h: 470, yOff: -40, wide: true },
 ];
 let expandedKey = null; // null=全息空间；模块 key 或 status/history/memory
 let az = 18, azTarget = 18, vel = 0, ringMode = 'idle', snapTo = 18;
@@ -460,25 +460,47 @@ function applyRing() {
   window.__holoAz = -(az * Math.PI) / 180; // WebGL 场景同步水平旋转，俯仰锁定
   const ring = $('#ring'); if (!ring) return;
   const W = ring.clientWidth, H = ring.clientHeight; if (!W || !H) return;
-  const Rx = Math.min(Math.max(W * 0.45, 150), 580);
-  const Ry = Math.min(Math.max(H * 0.23, 80), 175);
-  const yScale = Math.min(1, H / 760);
+  // 响应式适配：环绕半径、面板尺寸随分辨率与宽高比自适应
+  // 半径随屏宽放大（超宽屏不挤在中央），同时给侧面面板留不溢出的余量
+  const Rx = Math.max(120, Math.min(W * 0.42, W / 2 - 140, 1500));
+  const Ry = Math.min(Math.max(H * 0.2, 70), 190);
+  const yScale = Math.min(1.4, H / 760);
+  // 面板整体缩放：宽和高任一吃紧就缩小（小屏/矮屏/竖屏），大屏放大不显小
+  const fitScale = Math.min(1.5, Math.max(0.5, Math.min(W / 1100, H / 950)));
+  const figEl = $('#figure');
+  const figHalf = figEl && figEl.offsetWidth ? figEl.offsetWidth / 2 : H * 0.13;
   [...ring.children].forEach((el, i) => {
     const def = RING[i];
     const th = ((i * 36 + az) * Math.PI) / 180;
     const sin = Math.sin(th), depth = Math.cos(th), front = (depth + 1) / 2;
     const sp = panelSpread(i), spC = Math.min(Math.max(sp, 0), 1);
-    const scale = (0.6 + 0.42 * front) * (0.22 + 0.78 * Math.min(Math.max(sp, 0), 1.08));
-    const x = ((sin * Rx) / (1 - depth * 0.22)) * sp;
+    const scale = (0.6 + 0.42 * front) * fitScale * (0.22 + 0.78 * Math.min(Math.max(sp, 0), 1.08));
+    let x = ((sin * Rx) / (1 - depth * 0.22)) * sp;
+    // 正面面板避让中央人物：内缘必须在人物全身区域之外（头到脚完整可见）
+    if (depth > 0.35 && spC > 0.85) {
+      const panelHalf = (el.offsetWidth * scale) / 2;
+      let clearance = figHalf + panelHalf + 16;
+      const maxCenter = W / 2 - panelHalf - 4; // 不把面板推出屏幕
+      if (maxCenter > 0) clearance = Math.min(clearance, maxCenter);
+      const pushT = Math.min(1, Math.max(0, (depth - 0.35) / 0.6));
+      const need = clearance - Math.abs(x);
+      if (need > 0) x += Math.sign(sin || 1) * need * pushT * pushT * (3 - 2 * pushT);
+    }
     let y = depth * Ry + def.yOff * yScale * (0.55 + 0.45 * front);
-    const maxY = H / 2 - (el.offsetHeight * (0.6 + 0.42 * front)) / 2 - 6;
+    const maxY = H / 2 - (el.offsetHeight * (0.6 + 0.42 * front) * fitScale) / 2 - 6;
     if (maxY > 0) y = Math.max(-maxY, Math.min(maxY, y));
     y = y * sp + (1 - spC) * 26;
     el.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) ` +
       `rotateY(${(-sin * 36 * spC + (1 - spC) * 130).toFixed(1)}deg) ` +
       `rotateZ(${((1 - spC) * (i % 2 ? -9 : 9)).toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-    el.style.opacity = ((0.38 + 0.62 * front) * Math.min(1, spC * 1.5)).toFixed(3);
-    el.style.zIndex = String(Math.round(30 + depth * 9)); // 面板悬浮最顶层
+    // 旋转经过正前方中轴时沉到人物身后淡出，避免横穿遮挡人物
+    const onAxis = depth > 0.85 && Math.abs(sin) < 0.14;
+    const axisFade = onAxis ? 0.15 + 0.85 * (Math.abs(sin) / 0.14) : 1;
+    el.style.opacity = ((0.38 + 0.62 * front) * Math.min(1, spC * 1.5) * axisFade).toFixed(3);
+    // 前半环面板悬浮最顶层；后半环沉到人物（z20）身后，不挡头脸
+    el.style.zIndex = String(onAxis ? 18 : depth >= 0
+      ? Math.round(30 + depth * 9)
+      : Math.round(12 + (depth + 1) * 7));
     el.style.pointerEvents = depth < -0.55 || sp < 0.6 ? 'none' : 'auto';
     el.style.visibility = sp <= 0.02 ? 'hidden' : 'visible';
     el.style.filter = spreadAnim
