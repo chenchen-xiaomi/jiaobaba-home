@@ -12,6 +12,22 @@
 
 迭代流程：Muse 测试版验证 → 改本仓库代码并 `npm test` → push GitHub → Cloudflare 重新部署。
 
+## 开发迭代走 PR
+
+以后所有开发迭代都走 Pull Request，不直接推 `main`。针对不同的问题定不同的分支名，格式 `<类型>/<简短英文描述>`：
+
+| 类型 | 用途 | 示例 |
+|---|---|---|
+| `feat/` | 新功能 | `feat/voice-tts` |
+| `fix/` | 修 bug | `fix/album-cover` |
+| `docs/` | 文档 | `docs/pr-workflow` |
+| `refactor/` | 重构 | `refactor/core-split` |
+| `style/` | 样式调整 | `style/panel-colors` |
+| `test/` | 测试 | `test/smoke-api` |
+| `chore/` | 杂项/配置 | `chore/wrangler-config` |
+
+流程：从 `main` 切对应名字的分支 → 改代码并跑 `npm test` → 推分支 → 开 PR（标题写清改了什么）→ 确认后合并 → Cloudflare 重新部署。
+
 ## 启动
 
 ```bash
