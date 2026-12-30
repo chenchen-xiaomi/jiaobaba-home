@@ -391,11 +391,11 @@ const THEMES = [
   {id:'rose',name:'玫瑰金粉',light:false,bgDeep:[24,8,16],bgMid:[48,18,32],panel:[42,16,30],panelHi:[96,44,62],acc:[232,160,184],accMid:[238,183,199],accDeep:[190,104,138],ink:[250,220,230],text:[255,242,246],dim:[232,196,208],heart:[245,150,175],onAcc:[58,20,36]},
   {id:'jade',name:'翡翠青',light:false,bgDeep:[2,18,16],bgMid:[6,36,32],panel:[6,32,30],panelHi:[16,74,66],acc:[45,212,191],accMid:[94,224,205],accDeep:[20,150,140],ink:[190,245,232],text:[236,255,250],dim:[168,220,208],heart:[240,171,190],onAcc:[6,42,38]},
   {id:'champagne',name:'香槟金黑',light:false,bgDeep:[12,10,6],bgMid:[28,24,14],panel:[26,22,14],panelHi:[66,56,32],acc:[212,175,105],accMid:[226,198,138],accDeep:[168,130,66],ink:[246,232,196],text:[252,246,230],dim:[222,206,170],heart:[232,170,160],onAcc:[46,34,10]},
-  {id:'sakura',name:'樱花粉白',light:true,bgDeep:[253,240,244],bgMid:[252,228,236],panel:[255,252,253],panelHi:[255,238,244],acc:[219,112,147],accMid:[232,150,175],accDeep:[186,78,118],ink:[244,194,212],text:[74,36,52],dim:[148,94,114],heart:[216,84,126],onAcc:[255,255,255]},
-  {id:'sea',name:'海盐蓝白',light:true,bgDeep:[238,247,252],bgMid:[218,237,248],panel:[255,255,255],panelHi:[238,248,253],acc:[56,150,205],accMid:[110,185,225],accDeep:[28,108,164],ink:[170,215,240],text:[24,52,74],dim:[94,128,153],heart:[222,126,158],onAcc:[255,255,255]},
+  {id:'sakura',name:'樱花粉白',light:true,bgDeep:[253,240,244],bgMid:[252,228,236],panel:[255,252,253],panelHi:[255,238,244],acc:[219,112,147],accMid:[232,150,175],accDeep:[186,78,118],ink:[244,194,212],text:[74,36,52],dim:[108,56,78],heart:[216,84,126],onAcc:[255,255,255]},
+  {id:'sea',name:'海盐蓝白',light:true,bgDeep:[238,247,252],bgMid:[218,237,248],panel:[255,255,255],panelHi:[238,248,253],acc:[56,150,205],accMid:[110,185,225],accDeep:[28,108,164],ink:[170,215,240],text:[24,52,74],dim:[54,90,116],heart:[222,126,158],onAcc:[255,255,255]},
   {id:'sunset',name:'落日橘紫',light:false,bgDeep:[22,8,30],bgMid:[46,18,44],panel:[40,16,42],panelHi:[92,42,72],acc:[251,146,60],accMid:[232,121,180],accDeep:[196,92,44],ink:[254,215,170],text:[255,243,232],dim:[232,198,196],heart:[250,160,170],onAcc:[58,26,8]},
-  {id:'mint',name:'薄荷绿',light:true,bgDeep:[236,250,243],bgMid:[214,241,226],panel:[255,255,255],panelHi:[236,250,242],acc:[52,180,140],accMid:[110,210,175],accDeep:[26,138,103],ink:[170,230,205],text:[22,58,44],dim:[90,138,118],heart:[226,136,161],onAcc:[255,255,255]},
-  {id:'silver',name:'银灰极简',light:true,bgDeep:[244,245,247],bgMid:[230,233,238],panel:[255,255,255],panelHi:[245,246,248],acc:[120,130,145],accMid:[160,170,185],accDeep:[82,92,108],ink:[205,212,222],text:[38,42,50],dim:[108,116,128],heart:[198,138,153],onAcc:[255,255,255]},
+  {id:'mint',name:'薄荷绿',light:true,bgDeep:[236,250,243],bgMid:[214,241,226],panel:[255,255,255],panelHi:[236,250,242],acc:[52,180,140],accMid:[110,210,175],accDeep:[26,138,103],ink:[170,230,205],text:[22,58,44],dim:[48,100,80],heart:[226,136,161],onAcc:[255,255,255]},
+  {id:'silver',name:'银灰极简',light:true,bgDeep:[244,245,247],bgMid:[230,233,238],panel:[255,255,255],panelHi:[245,246,248],acc:[120,130,145],accMid:[160,170,185],accDeep:[82,92,108],ink:[205,212,222],text:[38,42,50],dim:[74,82,94],heart:[198,138,153],onAcc:[255,255,255]},
 ];
 const tri = (c) => `${c[0]} ${c[1]} ${c[2]}`;
 const rgbCss = (c, a) => a === undefined ? `rgb(${tri(c)})` : `rgb(${tri(c)} / ${a})`;
@@ -408,7 +408,7 @@ function applyTheme(t) {
     '--acc-deep': tri(t.accDeep), '--t-ink': tri(t.ink), '--text-rgb': tri(t.text),
     '--dim-rgb': tri(t.dim), '--heart-rgb': tri(t.heart), '--on-acc-rgb': tri(t.onAcc),
     '--bg': rgbCss(t.bgDeep), '--bg-2': rgbCss(t.bgMid), '--ink': rgbCss(t.text),
-    '--ink-2': rgbCss(t.ink), '--dim': rgbCss(t.dim), '--faint': rgbCss(t.dim, .7),
+    '--ink-2': rgbCss(t.ink), '--dim': rgbCss(t.dim), '--faint': rgbCss(t.dim, .88),
     '--rose': rgbCss(t.acc), '--rose-deep': rgbCss(t.accMid), '--gold': rgbCss(t.accMid),
     '--gold-2': rgbCss(t.acc), '--line': rgbCss(t.acc, .45), '--line-soft': rgbCss(t.acc, .22) };
   Object.entries(vars).forEach(([k, v]) => r.setProperty(k, v));
