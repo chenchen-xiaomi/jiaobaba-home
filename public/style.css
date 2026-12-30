@@ -1073,7 +1073,7 @@ body::after{background:repeating-linear-gradient(0deg,rgb(var(--t-ink) / .03) 0 
 #stage:active{cursor:grabbing}
 body.expanded #stage{visibility:hidden}
 #figure{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:20;
-  height:min(86dvh,900px);aspect-ratio:590/1722;outline:none;-webkit-tap-highlight-color:transparent;
+  height:min(82dvh,900px);aspect-ratio:590/1722;outline:none;-webkit-tap-highlight-color:transparent;
   user-select:none;-webkit-user-select:none}
 #figure:focus,#figure:active{outline:none;box-shadow:none}
 #figureImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;
@@ -1094,8 +1094,9 @@ body.idle #figureImg{animation:figure-breathe 4.8s ease-in-out infinite;transfor
 .np-online i{display:inline-block;width:6px;height:6px;border-radius:50%;background:rgb(var(--acc));
   box-shadow:0 0 7px rgb(var(--acc));margin-right:6px;animation:breathe 2.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
-#ring{position:absolute;inset:0;z-index:30;perspective:1200px;pointer-events:none}
-.holo-panel{position:absolute;left:50%;top:50%;width:236px;max-height:72dvh;display:flex;flex-direction:column;
+/* 不设 z-index 形成层叠上下文：前半环面板在人物上层、后半环沉到人物身后（JS 逐块设 z） */
+#ring{position:absolute;inset:0;perspective:1200px;pointer-events:none}
+.holo-panel{position:absolute;left:50%;top:50%;width:224px;max-height:72dvh;display:flex;flex-direction:column;
   text-align:left;padding:16px 18px;border-radius:18px;cursor:pointer;color:rgb(var(--text-rgb));
   font-family:inherit;font-size:14px;overflow:hidden;will-change:transform,opacity;
   background:linear-gradient(160deg,rgb(var(--panel-hi) / .52),rgb(var(--panel) / .46));
@@ -1103,7 +1104,7 @@ body.idle #figureImg{animation:figure-breathe 4.8s ease-in-out infinite;transfor
   box-shadow:0 24px 50px -20px rgb(0 0 0 / .65),0 0 34px -10px rgb(var(--acc) / .5),
     inset 0 1px 0 rgb(var(--t-ink) / .35),inset 0 0 34px rgb(var(--acc) / .09);
   backdrop-filter:blur(16px) saturate(1.15)}
-.holo-panel.wide{width:288px}
+.holo-panel.wide{width:268px}
 .holo-panel::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
   background:linear-gradient(90deg,transparent,rgb(var(--t-ink) / .9),transparent);
   box-shadow:0 0 10px rgb(var(--acc) / .9)}
@@ -1254,11 +1255,11 @@ input,select,textarea{background:rgb(var(--panel) / .72)!important;color:rgb(var
   .holo-top .side-foot{display:none}
   #themeBar{gap:6px;padding:6px 8px}
   #themeBar button{width:17px;height:17px}
-  #figure{height:min(72dvh,640px);bottom:9%}
+  #figure{height:min(60dvh,640px);bottom:9%}
   .nameplate{left:76%;padding:7px 10px}
   .nameplate strong{font-size:15px}
-  .holo-panel{width:172px;padding:13px 14px;max-height:62dvh}
-  .holo-panel.wide{width:204px}
+  .holo-panel{width:160px;padding:13px 14px;max-height:62dvh}
+  .holo-panel.wide{width:190px}
   #expanded{padding:64px 10px 84px;gap:8px}
   #expanded #nav{flex-basis:44px}
   .figure-mini{display:none}
@@ -1271,6 +1272,9 @@ input,select,textarea{background:rgb(var(--panel) / .72)!important;color:rgb(var
   .idle-voice{left:12px;bottom:21%}
   .idle-shortcuts{gap:1px;bottom:88px}
   .idle-shortcuts button{width:44px}
+}
+@media(max-width:360px){
+  #figure{height:min(54dvh,640px)} /* 极窄屏人物再收一点，面板不压人 */
 }
 @media(prefers-reduced-motion:reduce){
   .firefly,.nebula,.idle-ring-glow,body.idle #figureImg,.idle-photo,.wave i{animation:none!important}
