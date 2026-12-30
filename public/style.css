@@ -1331,3 +1331,52 @@ img{image-rendering:auto}
   .head-extra{justify-content:flex-start}
   .view-head.hero-img{align-items:flex-end}
 }
+
+/* 三块大光屏与 Muse 版对齐：状态 STATUS / 记忆 MEMORY / 状态足迹 HISTORY */
+.win-en{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.24em;color:rgb(var(--acc-text,var(--acc-mid)))}
+.win-id{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.win-avatar-sq{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:0 0 auto;
+  box-shadow:0 0 0 2px rgb(var(--acc) / .8),0 0 22px rgb(var(--acc) / .5)}
+.win-id-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.win-id-text strong{font-size:19px;color:rgb(var(--text-rgb))}
+.win-id-text small{display:flex;align-items:center;gap:6px;font-size:12px;color:rgb(var(--dim-rgb))}
+.conn-dot{width:7px;height:7px;border-radius:50%;background:rgb(var(--acc));box-shadow:0 0 8px rgb(var(--acc));flex:0 0 auto}
+.win-sec{display:block;margin:11px 0 7px;font-size:12px;font-weight:600;letter-spacing:.14em;color:rgb(var(--dim-rgb))}
+.win-moods{display:flex;flex-wrap:wrap;gap:6px}
+.mood-cap{padding:4px 11px;border-radius:999px;font-size:12.5px;border:1px solid rgb(var(--acc) / .45);
+  color:rgb(var(--text-rgb));background:rgb(var(--panel) / .35);cursor:pointer}
+.mood-cap:hover{border-color:rgb(var(--t-ink) / .85)}
+.mood-cap.on{background:linear-gradient(135deg,rgb(var(--acc-mid)),rgb(var(--acc-deep)));color:rgb(var(--on-acc-rgb));border-color:transparent}
+.trait-row{display:flex;align-items:center;gap:9px;padding:3px 0;font-size:12.5px}
+.trait-row em{font-style:normal;color:rgb(var(--dim-rgb));flex:0 0 30px}
+.trait-row b{font-family:var(--mono);font-size:11.5px;font-weight:500;color:rgb(var(--acc-text,var(--acc-mid)));flex:0 0 24px;text-align:right}
+.trait-bar{flex:1;height:6px;border-radius:99px;background:rgb(var(--acc) / .18);overflow:hidden}
+.trait-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,rgb(var(--acc-deep)),rgb(var(--acc-mid)));
+  box-shadow:0 0 10px rgb(var(--acc) / .65)}
+.sw-row{justify-content:space-between;align-items:center}
+.sw-pill{padding:2px 12px;border-radius:999px;font-size:12px;border:1px solid rgb(var(--acc) / .4);color:rgb(var(--dim-rgb))}
+.sw-pill.on{background:linear-gradient(135deg,rgb(var(--acc-mid)),rgb(var(--acc-deep)));color:rgb(var(--on-acc-rgb));border-color:transparent}
+.mem-cards{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:hidden}
+.mem-card{display:block;padding:9px 12px;border-radius:13px;border:1px solid rgb(var(--acc) / .3);
+  background:linear-gradient(160deg,rgb(var(--panel-hi) / .5),rgb(var(--panel) / .4))}
+.mem-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.cat-pill{font-style:normal;font-size:11px;padding:2px 9px;border-radius:999px;
+  border:1px solid rgb(var(--acc) / .5);color:rgb(var(--acc-text,var(--acc-mid)))}
+.mem-heart{font-style:normal;color:rgb(var(--heart-rgb));font-size:13px;text-shadow:0 0 10px rgb(var(--heart-rgb) / .7)}
+.mem-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:13px;line-height:1.55;color:rgb(var(--text-rgb))}
+.win-sync{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:12px;color:rgb(var(--dim-rgb))}
+.win-btn{display:block;margin-top:9px;padding:9px 0;text-align:center;border-radius:999px;font-size:13px;font-weight:600;
+  color:rgb(var(--on-acc-rgb));background:linear-gradient(135deg,rgb(var(--acc-mid)),rgb(var(--acc-deep)));
+  box-shadow:0 10px 24px -10px rgb(var(--acc) / .8);cursor:pointer}
+.tl{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;position:relative;padding-left:4px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(180deg,rgb(var(--acc) / .7),rgb(var(--acc) / .15))}
+.tl-item{display:flex;gap:12px;padding:6px 0;position:relative}
+.tl-item>i{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin-top:5px;background:rgb(var(--acc));
+  box-shadow:0 0 10px rgb(var(--acc));z-index:1}
+.tl-body{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13px}
+.tl-body em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:rgb(var(--dim-rgb))}
+.tl-body span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-expanded{overflow:visible}
+.tl-expanded .tl-body span{white-space:normal}
