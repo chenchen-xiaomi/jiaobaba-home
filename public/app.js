@@ -430,7 +430,7 @@ function buildThemeBar() {
 }
 
 const RING = [
-  { key: 'status', no: '◉', title: '状态', h: 440, yOff: -40, wide: true },
+  { key: 'status', no: '◉', title: '状态', h: 560, yOff: -40, wide: true },
   { key: 'history', no: '◉', title: '状态足迹', h: 380, yOff: 150, wide: true },
   { key: 'character', no: '01', title: '角色面板', h: 310, yOff: -100 },
   { key: 'voice', no: '02', title: '声音', h: 240, yOff: 80 },
@@ -439,9 +439,9 @@ const RING = [
   { key: 'scenes', no: '05', title: '场景', h: 270, yOff: 70 },
   { key: 'stories', no: '06', title: '故事空间', h: 290, yOff: -90 },
   { key: 'backup', no: '07', title: '备份', h: 240, yOff: 130 },
-  { key: 'memory', no: '◉', title: '关联记忆', h: 470, yOff: -40, wide: true },
+  { key: 'memory', no: '◉', title: '记忆', h: 520, yOff: -40, wide: true },
 ];
-let expandedKey = null; // null=全息空间；模块 key 或 status/history/memory
+let expandedKey = null; // null=全息空间；模块 key 或 history（状态/记忆点开进 character）
 let az = 18, azTarget = 18, vel = 0, ringMode = 'idle', snapTo = 18;
 let spread = 1, spreadAnim = null, ringRaf = null, lastTick = 0;
 const isIdle = () => spread === 0 && !spreadAnim;
@@ -586,7 +586,7 @@ function syncIdleUi() {
   if (idle && state) buildIdle();
 }
 
-const winHead = (no, title) => `<span class="win-head"><span class="win-no">${no}</span><span>${title}</span><span class="win-x">— ✕</span></span>`;
+const winHead = (no, title, en = '') => `<span class="win-head"><span class="win-no">${no}</span><span>${title}${en ? ` <small class="win-en">${en}</small>` : ''}</span><span class="win-x">— ✕</span></span>`;
 const thumbs = (srcs) => `<span class="win-media">${srcs.slice(0, 3).map((s) =>
   `<span>${s ? `<img src="${esc(s)}" alt="" loading="lazy">` : ''}</span>`).join('')}</span>`;
 function ringSummary(key) {
@@ -595,16 +595,29 @@ function ringSummary(key) {
   const curVoice = state.voice.voices.find((v) => v.id === state.voice.currentVoiceId);
   const albumLive = state.album.filter((i) => !i.trashed);
   switch (key) {
-    case 'status': return `${winHead('◉', '状态')}
-      <img class="win-avatar" src="/assets/album/avatar.jpg" alt="">
+    case 'status': {
+      const sw = c.switches;
+      const trait = (label, val) => `<span class="trait-row"><em>${label}</em><span class="trait-bar"><i style="width:${Math.max(0, Math.min(100, val))}%"></i></span><b>${val}</b></span>`;
+      const swRow = (label, on) => `<span class="win-row sw-row"><em>${label}</em><span class="sw-pill ${on ? 'on' : ''}">${on ? '开' : '关'}</span></span>`;
+      return `${winHead('◉', '状态', 'STATUS')}
+      <span class="win-id"><img class="win-avatar-sq" src="/assets/album/avatar.jpg" alt="">
+        <span class="win-id-text"><strong>${esc(c.name)}</strong>
+        <small><i class="conn-dot"></i>已连接 · 心情 ${esc(s.mood || '待填写')}</small></span></span>
       ${[['位置', s.location || sceneName(s.sceneId)], ['心情', s.mood], ['当前', s.activity],
          ['表情', s.expression], ['穿着', curOutfit ? curOutfit.name : '未定']]
         .map(([k, v]) => `<span class="win-row"><em>${k}</em><span>${esc(v || '—')}</span></span>`).join('')}
-      <span class="win-foot">点开改状态 · 心情可点选</span>`;
-    case 'history': return `${winHead('◉', '状态足迹')}
-      <span class="win-list">${[...c.history].slice(-6).reverse().map((h) =>
-        `<span class="win-row"><em>${esc((h.at || '').slice(5, 16).replace('T', ' '))}</em><span>${esc([h.location, h.activity, h.mood].filter(Boolean).join(' · '))}</span></span>`).join('')
-        || '<span class="dim">还没有足迹</span>'}</span><span class="win-foot">展开完整时间线</span>`;
+      <span class="win-sec">今日状态</span>
+      <span class="win-moods">${['开心', '平静', '撒娇', '想你', '好奇'].map((m) =>
+        `<span class="mood-cap ${s.mood === m ? 'on' : ''}" data-mood-pick="${m}" role="button" aria-label="把心情设为${m}">${m}</span>`).join('')}</span>
+      <span class="win-sec">性格</span>
+      ${trait('温柔', 86)}${trait('活泼', 78)}${trait('黏人', sw.proactiveLevel ?? 100)}
+      ${swRow('主动找你', sw.proactiveEnabled)}${swRow('语音回复', sw.voiceReply)}${swRow('自动联动', sw.autoSync)}`;
+    }
+    case 'history': return `${winHead('◉', '状态足迹', 'HISTORY')}
+      <span class="tl">${[...c.history].slice(-6).reverse().map((h) =>
+        `<span class="tl-item"><i></i><span class="tl-body"><em>${esc((h.at || '').slice(5, 16).replace('T', ' '))}</em><span>${esc([h.location, h.activity, h.mood, h.outfit].filter(Boolean).join(' · '))}</span></span></span>`).join('')
+        || '<span class="tl-item"><i></i><span class="tl-body"><span class="dim">还没有足迹，换装或去个场景就会记下来。</span></span></span>'}</span>
+      <span class="win-foot">展开时间线</span>`;
     case 'character': return `${winHead('01', '角色面板')}
       <span class="win-media single"><span><img src="/assets/figure.webp" alt="" style="object-position:center 12%"></span></span>
       <strong class="win-name">${esc(c.name)}</strong>
@@ -629,10 +642,12 @@ function ringSummary(key) {
     case 'backup': return `${winHead('07', '备份')}
       <strong class="win-name">${state.backup.enabled ? '自动备份开' : '自动备份关'}</strong>
       <span class="win-sub">每天 ${esc(state.backup.time)} · 保留 ${state.backup.retainDays} 天 · ${state.backup.records.length} 条记录</span>`;
-    case 'memory': return `${winHead('◉', '关联记忆')}
-      <span class="win-list">${c.memories.slice(0, 6).map((m) =>
-        `<span class="win-row"><em>${esc(m.category)}</em><span>${esc(m.text)}</span></span>`).join('')}</span>
-      <span class="win-foot">共 ${c.memories.length} 条 · 点开管理</span>`;
+    case 'memory': return `${winHead('◉', '记忆', 'MEMORY')}
+      <span class="mem-cards">${c.memories.slice(0, 4).map((m) =>
+        `<span class="mem-card"><span class="mem-card-top"><em class="cat-pill">${esc(m.category)}</em><i class="mem-heart">♥</i></span><span class="mem-text">${esc(m.text)}</span></span>`).join('')
+        || '<span class="dim">还没有记忆。</span>'}</span>
+      <span class="win-sync"><i class="conn-dot"></i>长期记忆已同步 · 共 ${c.memories.length} 条</span>
+      <span class="win-btn" data-open-character role="button">查看全部记忆</span>`;
     default: return '';
   }
 }
@@ -642,7 +657,14 @@ function buildRing() {
     `<button type="button" class="holo-panel ${d.wide ? 'wide' : ''}" data-ring="${d.key}"
       style="height:${d.h}px" aria-label="打开${d.no} ${d.title}">${ringSummary(d.key)}</button>`).join('');
   ring.querySelectorAll('[data-ring]').forEach((el) =>
-    el.onclick = () => openExpanded(el.dataset.ring));
+    el.onclick = () => openExpanded(
+      el.dataset.ring === 'status' || el.dataset.ring === 'memory' ? 'character' : el.dataset.ring));
+  ring.querySelectorAll('[data-mood-pick]').forEach((el) =>
+    el.onclick = async (e) => { e.stopPropagation();
+      await api('PUT', '/api/character/status', { mood: el.dataset.moodPick });
+      toast('心情已同步'); reload(); });
+  ring.querySelectorAll('[data-open-character]').forEach((el) =>
+    el.onclick = (e) => { e.stopPropagation(); openExpanded('character'); });
   const c = state.character;
   $('#brandName').textContent = c.name;
   $('#npName').textContent = c.name;
@@ -665,39 +687,15 @@ function closeExpanded() {
   render();
 }
 function specialView(key) {
-  const c = state.character, s = c.status;
-  if (key === 'status') return `<div class="stage"><section class="card panel replica-card">
-    <h2 class="sec-title">状态</h2>
-    ${[['位置', s.location || sceneName(s.sceneId)], ['心情', s.mood], ['当前', s.activity],
-       ['表情', s.expression], ['穿着', s.outfitId ? outfitName(s.outfitId) : '未定']]
-      .map(([k, v]) => `<div class="status-row"><span class="pill-label">${k}</span><span>${esc(v || '—')}</span></div>`).join('')}
-    <h2 class="sec-title">换个心情</h2>
-    <div class="chip-row">${['开心', '平静', '撒娇', '想你', '好奇'].map((m) =>
-      `<button class="chip ${s.mood === m ? 'on' : ''}" data-mood="${m}">${m}</button>`).join('')}</div>
-    <button class="btn" id="goto-character">去角色面板改全部状态</button></section></div>`;
-  if (key === 'history') return `<div class="stage"><section class="card panel replica-card">
-    <h2 class="sec-title">状态足迹 <span class="dim">${c.history.length} 条</span></h2>
-    <div class="mem-list grow">${[...c.history].reverse().slice(0, 14).map((h) =>
-      `<div class="kv"><span class="dim">${esc((h.at || '').slice(5, 16).replace('T', ' '))}</span>
-       <span>${esc([h.location, h.activity, h.mood, h.outfit].filter(Boolean).join(' · '))}</span></div>`).join('')
-      || '<p class="dim">还没有足迹，换装或去个场景就会记下来。</p>'}</div></section></div>`;
+  const c = state.character;
   return `<div class="stage"><section class="card panel replica-card">
-    <h2 class="sec-title">关联记忆 <span class="dim">${c.memories.length} 条</span></h2>
-    <div class="mem-list grow">${c.memories.map((m) =>
-      `<div class="kv"><span class="tag">${esc(m.category)}</span><span style="flex:1">${esc(m.text)}</span>
-       <button class="btn ghost mini" data-del-mem="${m.id}">删除</button></div>`).join('') || '<p class="dim">还没有记忆。</p>'}</div>
-    <div class="inline-form"><input id="mem-text" placeholder="想让她记住的事"><button class="btn" id="mem-add">添加</button></div>
-    </section></div>`;
+    <h2 class="sec-title">状态足迹 <small class="win-en">HISTORY</small> <span class="dim">${c.history.length} 条</span></h2>
+    <div class="tl tl-expanded">${[...c.history].reverse().slice(0, 14).map((h) =>
+      `<div class="tl-item"><i></i><div class="tl-body"><em>${esc((h.at || '').slice(5, 16).replace('T', ' '))}</em>
+       <span>${esc([h.location, h.activity, h.mood, h.outfit].filter(Boolean).join(' · '))}</span></div></div>`).join('')
+      || '<div class="tl-item"><i></i><div class="tl-body"><span class="dim">还没有足迹，换装或去个场景就会记下来。</span></div></div>'}</div></section></div>`;
 }
-function bindSpecial(key) {
-  document.querySelectorAll('[data-mood]').forEach((b) => b.onclick = async () => {
-    await api('PUT', '/api/character/status', { mood: b.dataset.mood }); toast('心情已同步'); reload(); });
-  const go = $('#goto-character'); if (go) go.onclick = () => openExpanded('character');
-  const add = $('#mem-add');
-  if (add) add.onclick = async () => { await api('POST', '/api/character/memories', { text: $('#mem-text').value }); reload(); };
-  document.querySelectorAll('[data-del-mem]').forEach((b) => b.onclick = async () => {
-    await api('DELETE', `/api/character/memories/${b.dataset.delMem}`); reload(); });
-}
+function bindSpecial(key) {}
 
 /* 空闲态：今日一句衬线大字 / 时钟 / 心情气泡 / 回忆照片漂浮 / 萤火 / 快捷光点 */
 const DAILY_LINES = ['星光不问赶路人，\n我只问你累不累。', '把今天过成\n值得收藏的一页。',
