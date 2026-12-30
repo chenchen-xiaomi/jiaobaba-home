@@ -1281,3 +1281,30 @@ input,select,textarea{background:rgb(var(--panel) / .72)!important;color:rgb(var
 }
 
 #chatBar input::placeholder{color:rgb(var(--dim-rgb));opacity:1}
+
+/* ---- 修复：双脚完整露出 / 图片清晰 / hero 不拉伸 ---- */
+/* 人物再上移缩小：双脚（含补全的后脚鞋尖）完整露出，与输入框留间隙 */
+#figure{bottom:122px;height:min(69dvh,820px);aspect-ratio:590/1880}
+.burst-wave{bottom:130px}
+.idle-ring-glow{bottom:106px}
+.idle-shortcuts{bottom:80px}
+/* 图片清晰：高清原图 + 高质量缩放，取消滤镜糊化 */
+img{image-rendering:auto}
+#figureImg,.win-media img,.win-avatar,.photo-img,.char-photo,.story-hero-img,.idle-photo img,.figure-mini img{
+  image-rendering:-webkit-optimize-contrast;transform:translateZ(0);backface-visibility:hidden}
+.photo-img,.story-hero-img,.char-photo{filter:none}
+.holo-panel{backdrop-filter:blur(10px) saturate(1.12)}
+/* hero：竖图不 cover 拉伸全宽，右侧定宽显示高清原图上半身构图，左侧渐变衬文字 */
+.view-head.hero-img{background-repeat:no-repeat;
+  background-size:100% 100%,min(500px,52%) auto;
+  background-position:center,right 6% top 16%}
+.story-hero-img{height:clamp(150px,24dvh,230px);object-fit:cover;object-position:center 18%}
+@media(max-width:820px){
+  #figure{height:min(51dvh,600px);bottom:114px}
+  .view-head.hero-img{background-size:100% 100%,min(300px,62%) auto;background-position:center,right 2% top 14%}
+  .story-hero-img{height:19dvh}
+  .idle-shortcuts{bottom:78px}
+}
+@media(max-width:360px){
+  #figure{height:min(49dvh,600px);bottom:112px}
+}

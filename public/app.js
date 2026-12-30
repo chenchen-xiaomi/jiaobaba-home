@@ -76,7 +76,7 @@ const modal = (id, title, inner) => `<dialog class="modal" id="${id}"><form meth
 function bindModals() {
   document.querySelectorAll('[data-open-modal]').forEach((b) => b.onclick = () => document.getElementById(b.dataset.openModal)?.showModal());
 }
-const head = (title, extra = '', img = '') => `<div class="view-head ${img ? 'hero-img' : ''}" ${img ? `style="background-image:linear-gradient(90deg,rgba(46,16,28,.78),rgba(46,16,28,.35) 55%,rgba(46,16,28,.12)),url('${img}')"` : ''}><h1>${title}</h1><div class="head-extra">${extra}</div></div>`;
+const head = (title, extra = '', img = '') => `<div class="view-head ${img ? 'hero-img' : ''}" ${img ? `style="background-image:linear-gradient(90deg,rgba(20,14,30,.88),rgba(20,14,30,.62) 46%,rgba(20,14,30,.08) 78%),url('${img}')"` : ''}><h1>${title}</h1><div class="head-extra">${extra}</div></div>`;
 
 
 function viewCharacter() {
@@ -431,7 +431,7 @@ function buildThemeBar() {
 
 const RING = [
   { key: 'status', no: '◉', title: '状态', h: 440, yOff: -40, wide: true },
-  { key: 'history', no: '◉', title: '状态足迹', h: 470, yOff: 20, wide: true },
+  { key: 'history', no: '◉', title: '状态足迹', h: 380, yOff: 150, wide: true },
   { key: 'character', no: '01', title: '角色面板', h: 310, yOff: -100 },
   { key: 'voice', no: '02', title: '声音', h: 240, yOff: 80 },
   { key: 'wardrobe', no: '03', title: '衣橱', h: 320, yOff: 140 },
@@ -469,7 +469,7 @@ function applyRing() {
   const fitScale = Math.min(1.5, Math.max(0.5, Math.min(W / 1100, H / 950)));
   const figEl = $('#figure');
   const figHalf = figEl && figEl.offsetWidth ? figEl.offsetWidth / 2 : H * 0.13;
-  [...ring.children].forEach((el, i) => {
+  const items = [...ring.children].map((el, i) => {
     const def = RING[i];
     const th = ((i * 36 + az) * Math.PI) / 180;
     const sin = Math.sin(th), depth = Math.cos(th), front = (depth + 1) / 2;
@@ -490,6 +490,31 @@ function applyRing() {
     const maxY = H / 2 - (el.offsetHeight * (0.6 + 0.42 * front) * fitScale) / 2 - 6;
     if (maxY > 0) y = Math.max(-maxY, Math.min(maxY, y));
     y = y * sp + (1 - spC) * 26;
+    return { el, i, def, x, y, sin, depth, front, sp, spC, scale,
+      w: el.offsetWidth * scale, h: el.offsetHeight * scale, maxY };
+  });
+  // 状态足迹避让：不压角色面板(01)与声音面板(02)，重叠时向下/向外移开
+  const hist = items.find((it) => it.def.key === 'history');
+  if (hist && hist.spC > 0.85) {
+    for (const other of items.filter((it) => it.def.key === 'character' || it.def.key === 'voice')) {
+      const overlapX = (hist.w + other.w) / 2 + 14 - Math.abs(hist.x - other.x);
+      const overlapY = (hist.h + other.h) / 2 + 14 - Math.abs(hist.y - other.y);
+      if (overlapX > 0 && overlapY > 0) {
+        let dirY = hist.y >= other.y ? 1 : -1;
+        let room = dirY > 0 ? hist.maxY - hist.y : hist.y + hist.maxY;
+        const roomAlt = dirY > 0 ? hist.y + hist.maxY : hist.maxY - hist.y;
+        if (room < overlapY && roomAlt > room) { dirY = -dirY; room = roomAlt; }
+        const moveY = Math.min(overlapY, Math.max(0, room));
+        hist.y += dirY * moveY;
+        if (moveY < overlapY) { // 纵向不够就向外推
+          const dirX = hist.x >= other.x ? 1 : -1;
+          const maxX = W / 2 - hist.w / 2 - 4;
+          hist.x = Math.max(-maxX, Math.min(maxX, hist.x + dirX * overlapX));
+        }
+      }
+    }
+  }
+  items.forEach(({ el, i, x, y, sin, depth, front, sp, spC, scale }) => {
     el.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) ` +
       `rotateY(${(-sin * 36 * spC + (1 - spC) * 130).toFixed(1)}deg) ` +
       `rotateZ(${((1 - spC) * (i % 2 ? -9 : 9)).toFixed(1)}deg) scale(${scale.toFixed(3)})`;
@@ -498,9 +523,10 @@ function applyRing() {
     const axisFade = onAxis ? 0.15 + 0.85 * (Math.abs(sin) / 0.14) : 1;
     el.style.opacity = ((0.38 + 0.62 * front) * Math.min(1, spC * 1.5) * axisFade).toFixed(3);
     // 前半环面板悬浮最顶层；后半环沉到人物（z20）身后，不挡头脸
-    el.style.zIndex = String(onAxis ? 18 : depth >= 0
-      ? Math.round(30 + depth * 9)
-      : Math.round(12 + (depth + 1) * 7));
+    // 状态足迹层级压低一档，避让后仍不盖角色/声音面板
+    let z = onAxis ? 18 : depth >= 0 ? Math.round(30 + depth * 9) : Math.round(12 + (depth + 1) * 7);
+    if (RING[i].key === 'history') z = Math.min(z, 29);
+    el.style.zIndex = String(z);
     el.style.pointerEvents = depth < -0.55 || sp < 0.6 ? 'none' : 'auto';
     el.style.visibility = sp <= 0.02 ? 'hidden' : 'visible';
     el.style.filter = spreadAnim
