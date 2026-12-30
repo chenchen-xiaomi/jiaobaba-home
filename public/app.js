@@ -405,7 +405,7 @@ function applyTheme(t) {
   const r = document.documentElement.style;
   const vars = { '--bg-deep': tri(t.bgDeep), '--bg-mid': tri(t.bgMid), '--panel': tri(t.panel),
     '--panel-hi': tri(t.panelHi), '--acc': tri(t.acc), '--acc-mid': tri(t.accMid),
-    '--acc-deep': tri(t.accDeep), '--t-ink': tri(t.ink), '--text-rgb': tri(t.text),
+    '--acc-deep': tri(t.accDeep), '--acc-text': tri(t.light ? t.accDeep : t.accMid), '--t-ink': tri(t.ink), '--text-rgb': tri(t.text),
     '--dim-rgb': tri(t.dim), '--heart-rgb': tri(t.heart), '--on-acc-rgb': tri(t.onAcc),
     '--bg': rgbCss(t.bgDeep), '--bg-2': rgbCss(t.bgMid), '--ink': rgbCss(t.text),
     '--ink-2': rgbCss(t.ink), '--dim': rgbCss(t.dim), '--faint': rgbCss(t.dim, .88),
