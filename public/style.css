@@ -1296,7 +1296,7 @@ img{image-rendering:auto}
 .holo-panel{backdrop-filter:blur(10px) saturate(1.12)}
 /* hero：竖图不 cover 拉伸全宽，右侧定宽显示高清原图上半身构图，左侧渐变衬文字 */
 .view-head.hero-img{background-repeat:no-repeat;
-  background-size:100% 100%,min(500px,52%) auto;
+  background-size:100% 100%,min(400px,46%) auto;
   background-position:center,right 6% top 16%}
 .story-hero-img{height:clamp(150px,24dvh,230px);object-fit:cover;object-position:center 18%}
 @media(max-width:820px){
@@ -1307,4 +1307,27 @@ img{image-rendering:auto}
 }
 @media(max-width:360px){
   #figure{height:min(49dvh,600px);bottom:112px}
+}
+
+/* ---- 逐模块核查修复：溢出/可读/遮挡 ---- */
+.win-no,.win-foot{color:rgb(var(--acc-text,var(--acc-mid)))}
+.win-media{grid-template-columns:repeat(3,minmax(0,1fr))}
+.win-media.single{grid-template-columns:minmax(0,1fr)}
+.win-media>span{min-width:0;min-height:0}
+.win-media img{max-width:100%}
+.req-body pre{white-space:pre-wrap;word-break:break-all}
+.photo-meta .row{flex-wrap:wrap}
+.photo-meta .btn{flex:0 1 auto;min-width:0}
+.kv>span,.mem-list .kv>span{overflow-wrap:anywhere}
+.toolbar-row{flex-wrap:wrap}
+.toolbar-row .chip-row{flex-wrap:wrap;min-width:0}
+.view-head h1{min-width:0}
+.head-extra{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.story-hero-img{height:clamp(110px,17dvh,170px)}
+.story-hero-body{padding:12px 22px 14px}
+.char-photo{object-position:center 16%}
+@media(max-width:820px){
+  .story-hero-img{height:15dvh}
+  .head-extra{justify-content:flex-start}
+  .view-head.hero-img{align-items:flex-end}
 }
