@@ -4,6 +4,14 @@
 
 零外部依赖：只需要 Node.js ≥ 18，不用 `npm install`。
 
+## 线上与仓库
+
+- GitHub 仓库：[chenchen-xiaomi/jiaobaba-home](https://github.com/chenchen-xiaomi/jiaobaba-home)
+- Cloudflare Workers 线上版：https://jiaobaba-home.jiaobaba-home.workers.dev （`*.workers.dev` 在国内基本打不开，绑自定义域名后国内才能稳定访问）
+- Muse 内测试版：空间「喵喵1的家」，开发迭代先在这里测试，确认后再同步推送 GitHub 并部署 Cloudflare。
+
+迭代流程：Muse 测试版验证 → 改本仓库代码并 `npm test` → push GitHub → Cloudflare 重新部署。
+
 ## 启动
 
 ```bash
