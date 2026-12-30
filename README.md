@@ -20,11 +20,14 @@ npm test           # 冒烟测试：起临时服务验证页面、API 与联动
 ```
 bawan-companion-web/
 ├── package.json
-├── vercel.json           # Vercel 部署：/api/* rewrite 到 serverless 入口
+├── wrangler.toml         # Cloudflare Workers 部署（主推）：Assets 托管 public/，/api/* 进 Worker
+├── vercel.json           # Vercel 部署（备选）：/api/* rewrite 到 serverless 入口
 ├── api/index.js          # Vercel serverless 入口（复用 src/server.js handler）
 ├── .env.example          # 环境变量模板（复制为 .env 本地使用，勿提交）
 ├── src/
-│   ├── server.js         # 后端：HTTP 服务 + REST API + 联动规则 + Fish 代理
+│   ├── core.js           # 核心逻辑：REST API + 联动规则 + Fish 代理（运行时无关，三端共用）
+│   ├── server.js         # Node 适配层：本地 http + Vercel，文件数据层
+│   ├── worker.js         # Cloudflare Workers 入口：内存/KV 数据层 + Assets 静态托管
 │   └── seed.json         # 种子数据（已知资料，空白项不编造）
 ├── public/
 │   ├── index.html        # SPA 入口（统一侧边栏）
@@ -78,7 +81,33 @@ set -a; source .env; set +a; npm start
 | POST/DELETE | `/api/stories` `/stories/:id/open` | 故事空间 |
 | PUT/POST | `/api/backup/settings` `/backup/run` | 备份设置与导出 |
 
-## 部署到 Vercel（推荐）
+## 部署到 Cloudflare Workers（主推，国内访问优先）
+
+仓库已带 `wrangler.toml` 与 `src/worker.js`：`/api/*` 进 Worker 复用 `src/core.js` 同一套路由，静态文件由 Workers Assets 托管 `public/`，无需构建命令。
+
+方式一 CLI：
+
+```bash
+npx wrangler login
+npx wrangler deploy          # 或 npm run deploy:cf
+npx wrangler dev             # 本地模拟 Workers 运行（npm run dev:cf）
+```
+
+方式二 Dashboard 连 GitHub：Cloudflare Dashboard → Workers & Pages → Create → Import a repository，选 `chenchen-xiaomi/jiaobaba-home`，Build command 留空，Deploy command 用 `npx wrangler deploy`。之后 push 到 `main` 自动重新部署。
+
+**绑自定义域名（国内能打开的关键）**：默认 `*.workers.dev` 在大陆基本被拦，必须绑自己的域名。域名 DNS 托管到 Cloudflare 后：Dashboard → Workers & Pages → `jiaobaba-home` → Settings → Domains & Routes → Add → Custom domain，填如 `home.example.com`；或在 `wrangler.toml` 取消 `routes` 注释改成自己的域名再 deploy。
+
+**Fish 密钥**：`npx wrangler secret put FISH_API_KEY`（或 Dashboard → Settings → Variables and Secrets 添加 Secret）。不设置也能部署，声音模块显示「待连接」，试听接口返回 503。模型固定免费模型 `s3-pro-free`。
+
+**持久化限制（重要）**：默认数据只存在 Worker 内存（种子兜底），isolate 回收/重新部署后回到 `src/seed.json`，多实例不共享。长期保存请开 KV（代码已支持，绑定名必须是 `BAWAN_KV`）：
+
+```bash
+npx wrangler kv namespace create BAWAN_KV
+```
+
+把返回的 id 填进 `wrangler.toml` 里注释掉的 `[[kv_namespaces]]` 并取消注释，再 deploy，之后改动自动写回 KV。D1 需另行把数据层改成 SQL，当前未接入，`wrangler.toml` 里只有预留说明。`/api/health` 会返回 `runtime: cloudflare-workers`、`persistence: memory-seed` 或 `kv` 明示当前模式。
+
+## 部署到 Vercel（备选）
 
 仓库已带 `vercel.json` 与 `api/index.js` serverless 入口，静态文件走 `public/`，`/api/*` 经 rewrite 复用 `src/server.js` 的同一套路由，无需构建命令、无需 `npm install`。
 

@@ -1,0 +1,42 @@
+# Cloudflare Workers 部署配置：jiaobaba-home
+# 部署：npx wrangler deploy（首次需 npx wrangler login）
+# 国内访问：默认 *.workers.dev 在大陆基本打不开，务必绑自定义域名
+#   （Dashboard → Workers & Pages → jiaobaba-home → Settings → Domains & Routes，
+#    或取消下方 routes 注释改成自己的域名；域名 DNS 需托管在 Cloudflare）
+name = "jiaobaba-home"
+main = "src/worker.js"
+compatibility_date = "2026-12-30"
+
+# 静态资源：public/ 由 Workers Assets 托管，/api/* 先进 Worker 处理
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# 自定义域名示例（域名托管在 Cloudflare 后取消注释并改域名）：
+# routes = [
+#   { pattern = "home.example.com", custom_domain = true },
+# ]
+
+# Fish Audio 密钥走 secret，不要写进本文件：
+#   npx wrangler secret put FISH_API_KEY
+# 模型在 src/core.js 写死免费模型 s3-pro-free，无需配置。
+
+# ---- 数据持久化（可选，未开通前默认内存+种子，isolate 回收后重置）----
+# 方式一 KV（推荐，代码已支持：绑定名必须是 BAWAN_KV）：
+#   npx wrangler kv namespace create BAWAN_KV
+# 然后取消注释并填入返回的 id：
+# [[kv_namespaces]]
+# binding = "BAWAN_KV"
+# id = "<kv-namespace-id>"
+#
+# 方式二 D1（需另行改造数据层为 SQL，当前代码未接入，仅预留说明）：
+#   npx wrangler d1 create jiaobaba-home
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "jiaobaba-home"
+# database_id = "<d1-database-id>"
+
+[observability]
+enabled = true

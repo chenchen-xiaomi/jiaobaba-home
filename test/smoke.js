@@ -6,6 +6,8 @@ const path = require('path');
 process.env.DATA_FILE = path.join(os.tmpdir(), `bawan-smoke-${Date.now()}.json`);
 const { server, handler } = require('../src/server');
 const vercelEntry = require('../api/index');
+const { createApp } = require('../src/core');
+const seed = require('../src/seed.json');
 
 let failures = 0;
 const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) failures += 1; };
@@ -48,6 +50,20 @@ server.listen(0, async () => {
     check('备份: 只含所选范围且无密钥', Boolean(backup.body.data.payload.character) && !JSON.stringify(backup.body.data.payload).includes('apiKey'));
     const notFound = await j('GET', '/api/nope');
     check('未知 API 404', notFound.status === 404);
+
+    // Cloudflare Workers 共用核心：内存+种子模拟 worker 的 createApp 用法
+    const workerApp = createApp({
+      db: JSON.parse(JSON.stringify(seed)),
+      runtime: 'cloudflare-workers',
+      persistence: () => 'memory-seed',
+      getFishKey: () => undefined,
+    });
+    const wHealth = await workerApp.handleApi('GET', '/api/health');
+    check('Workers 核心: health 运行时/持久化', wHealth.json.data.runtime === 'cloudflare-workers' && wHealth.json.data.persistence === 'memory-seed' && wHealth.json.data.fishModel === 's3-pro-free');
+    const wWear = await workerApp.handleApi('POST', '/api/wardrobe/3/wear');
+    check('Workers 核心: 换装联动', wWear.json.data.status.outfitId === 3);
+    const wTts = await workerApp.handleApi('POST', '/api/voice/tts', { text: '你好' });
+    check('Workers 核心: Fish 未配置 503', wTts.status === 503);
   } catch (e) {
     console.error(e); failures += 1;
   } finally {

@@ -1,1 +1,1 @@
-{"description":"八万 Muse 伴侣 Web 端：七个面板集成为一个全栈系统","engines":{"node":">=18"},"name":"bawan-companion-web","private":true,"scripts":{"dev":"node --watch src/server.js","start":"node src/server.js","test":"node test/smoke.js"},"type":"commonjs","version":"0.1.0"}
+{"description":"八万 Muse 伴侣 Web 端：七个面板集成为一个全栈系统","engines":{"node":">=18"},"name":"bawan-companion-web","private":true,"scripts":{"deploy:cf":"npx wrangler deploy","dev":"node --watch src/server.js","dev:cf":"npx wrangler dev","start":"node src/server.js","test":"node test/smoke.js"},"type":"commonjs","version":"0.1.0"}
