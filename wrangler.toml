@@ -27,9 +27,9 @@ run_worker_first = ["/api/*"]
 # 方式一 KV（推荐，代码已支持：绑定名必须是 BAWAN_KV）：
 #   npx wrangler kv namespace create BAWAN_KV
 # 然后取消注释并填入返回的 id：
-# [[kv_namespaces]]
-# binding = "BAWAN_KV"
-# id = "<kv-namespace-id>"
+[[kv_namespaces]]
+binding = "BAWAN_KV"
+id = "2cd5fee8131749479a1fe97814b3151f"
 #
 # 方式二 D1（需另行改造数据层为 SQL，当前代码未接入，仅预留说明）：
 #   npx wrangler d1 create jiaobaba-home
