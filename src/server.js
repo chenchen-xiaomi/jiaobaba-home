@@ -9,24 +9,34 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
-const DATA_FILE = process.env.DATA_FILE || path.join(ROOT, 'data', 'db.json');
-const SEED_FILE = path.join(__dirname, 'seed.json');
+// Vercel serverless 文件系统只读（仅 /tmp 可写）：数据落 /tmp，冷启动/实例回收后回到种子。
+// 本地与自托管仍用 data/db.json 持久化。DATA_FILE 可显式覆盖。
+const IS_SERVERLESS = Boolean(process.env.VERCEL);
+const DATA_FILE = process.env.DATA_FILE || (IS_SERVERLESS ? '/tmp/bawan-companion-db.json' : path.join(ROOT, 'data', 'db.json'));
+const SEED = require('./seed.json');
 const PORT = Number(process.env.PORT || 3000);
 const FISH_MODEL = 's3-pro-free'; // 固定免费模型，不可配置
 
 // ---------- 数据层 ----------
 function loadDb() {
-  if (!fs.existsSync(DATA_FILE)) {
-    fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-    fs.copyFileSync(SEED_FILE, DATA_FILE);
+  try {
+    if (!fs.existsSync(DATA_FILE)) {
+      fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
+      fs.writeFileSync(DATA_FILE, JSON.stringify(SEED, null, 2));
+    }
+    return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  } catch {
+    // 文件不可用时内存+种子兜底，保证服务可达（改动不跨实例保留）
+    return JSON.parse(JSON.stringify(SEED));
   }
-  return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 }
 let db = loadDb();
 function save() {
-  const tmp = DATA_FILE + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
-  fs.renameSync(tmp, DATA_FILE);
+  try {
+    const tmp = DATA_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
+    fs.renameSync(tmp, DATA_FILE);
+  } catch { /* serverless 只读/并发下忽略落盘失败，内存态继续服务 */ }
 }
 const nextId = (arr) => arr.reduce((m, x) => Math.max(m, x.id || 0), 0) + 1;
 
@@ -87,7 +97,7 @@ function serveStatic(req, res, urlPath) {
 const routes = [];
 const route = (method, pattern, handler) => routes.push({ method, parts: pattern.split('/').filter(Boolean), handler });
 
-route('GET', '/api/health', (req, res) => ok(res, { status: 'up', modules: 7, fishConfigured: Boolean(process.env.FISH_API_KEY), fishModel: FISH_MODEL }));
+route('GET', '/api/health', (req, res) => ok(res, { status: 'up', modules: 7, runtime: IS_SERVERLESS ? 'vercel-serverless' : 'node', persistence: IS_SERVERLESS ? 'tmp-ephemeral' : 'file', fishConfigured: Boolean(process.env.FISH_API_KEY), fishModel: FISH_MODEL }));
 route('GET', '/api/state', (req, res) => ok(res, publicState()));
 
 // 角色面板
@@ -250,7 +260,8 @@ route('POST', '/api/backup/run', (req, res) => {
   save(); ok(res, { record, payload });
 });
 
-const server = http.createServer(async (req, res) => {
+// 请求处理函数：本地 http 服务与 Vercel serverless 入口（api/index.js）共用
+async function handler(req, res) {
   try {
     const url = new URL(req.url, 'http://localhost');
     const parts = url.pathname.split('/').filter(Boolean);
@@ -267,9 +278,10 @@ const server = http.createServer(async (req, res) => {
   } catch (e) {
     fail(res, 500, String(e && e.message || e));
   }
-});
+}
 
+const server = http.createServer(handler);
 if (require.main === module) {
   server.listen(PORT, () => console.log(`bawan-companion-web listening on http://localhost:${PORT}`));
 }
-module.exports = { server };
+module.exports = { server, handler };

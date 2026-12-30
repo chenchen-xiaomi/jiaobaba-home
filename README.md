@@ -20,6 +20,8 @@ npm test           # 冒烟测试：起临时服务验证页面、API 与联动
 ```
 bawan-companion-web/
 ├── package.json
+├── vercel.json           # Vercel 部署：/api/* rewrite 到 serverless 入口
+├── api/index.js          # Vercel serverless 入口（复用 src/server.js handler）
 ├── .env.example          # 环境变量模板（复制为 .env 本地使用，勿提交）
 ├── src/
 │   ├── server.js         # 后端：HTTP 服务 + REST API + 联动规则 + Fish 代理
@@ -76,7 +78,20 @@ set -a; source .env; set +a; npm start
 | POST/DELETE | `/api/stories` `/stories/:id/open` | 故事空间 |
 | PUT/POST | `/api/backup/settings` `/backup/run` | 备份设置与导出 |
 
-## 部署
+## 部署到 Vercel（推荐）
+
+仓库已带 `vercel.json` 与 `api/index.js` serverless 入口，静态文件走 `public/`，`/api/*` 经 rewrite 复用 `src/server.js` 的同一套路由，无需构建命令、无需 `npm install`。
+
+1. 打开 [vercel.com/new](https://vercel.com/new)，Import 本仓库（`chenchen-xiaomi/jiaobaba-home`）。
+2. Framework Preset 选 **Other**，Root Directory 保持仓库根目录，Build Command 与 Output Directory 留空。
+3. 在 Environment Variables 里按需添加 `FISH_API_KEY`（不加也能部署，声音模块显示「待连接」）。
+4. Deploy。之后每次 push 到 `main` 自动重新部署。
+
+也可以用 CLI：`npx vercel --prod`（在仓库根目录执行）。
+
+**持久化限制（重要）**：Vercel serverless 文件系统只读，数据层自动落到 `/tmp`，同一实例存活期间改动保留，冷启动、重新部署或实例回收后回到 `src/seed.json` 种子数据；多实例之间不共享。也就是说线上版适合演示与轻量使用，长期数据请用备份面板导出 JSON 保存，或自托管（下方）/接外部数据库后再用。`/api/health` 会返回 `runtime: vercel-serverless`、`persistence: tmp-ephemeral` 明示当前模式。
+
+## 自托管部署
 
 任何能跑 Node ≥ 18 的环境即可：
 

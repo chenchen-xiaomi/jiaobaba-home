@@ -4,7 +4,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 process.env.DATA_FILE = path.join(os.tmpdir(), `bawan-smoke-${Date.now()}.json`);
-const { server } = require('../src/server');
+const { server, handler } = require('../src/server');
+const vercelEntry = require('../api/index');
 
 let failures = 0;
 const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); if (!cond) failures += 1; };
@@ -20,6 +21,7 @@ server.listen(0, async () => {
     check('首页可达', home.status === 200 && (await home.text()).includes('八万 Muse 伴侣'));
     const health = await j('GET', '/api/health');
     check('health: 7 模块 + 免费模型固定', health.body.data.modules === 7 && health.body.data.fishModel === 's3-pro-free');
+    check('Vercel 入口复用同一 handler', typeof handler === 'function' && vercelEntry === handler && health.body.data.persistence === 'file');
     const state = (await j('GET', '/api/state')).body.data;
     check('种子: 喵喵1', state.character.name === '喵喵1' && state.character.timezone === 'Asia/Shanghai');
     check('种子: 衣橱15/相册12/场景4', state.wardrobe.length === 15 && state.album.length === 12 && state.scenes.length === 4);
