@@ -1,0 +1,98 @@
+# 八万 Muse 伴侣 · Web 端
+
+把「八万 Muse 伴侣」的七个面板（角色面板 / 声音 / 衣橱 / 相册 / 场景 / 故事空间 / 备份面板）集成为一个 Web 全栈系统：统一侧边栏切换、共享角色数据层、模块间自动联动。
+
+零外部依赖：只需要 Node.js ≥ 18，不用 `npm install`。
+
+## 启动
+
+```bash
+npm start          # 默认 http://localhost:3000
+PORT=8080 npm start
+npm run dev        # 开发模式（文件改动自动重启）
+npm test           # 冒烟测试：起临时服务验证页面、API 与联动
+```
+
+首次启动会把 `src/seed.json` 复制为 `data/db.json` 作为本地数据库；之后所有改动持久化到该文件。删掉 `data/db.json` 即可重置为种子数据（喵喵1、衣橱 15 套、相册 12 件、场景 4 个）。
+
+## 结构
+
+```
+bawan-companion-web/
+├── package.json
+├── .env.example          # 环境变量模板（复制为 .env 本地使用，勿提交）
+├── src/
+│   ├── server.js         # 后端：HTTP 服务 + REST API + 联动规则 + Fish 代理
+│   └── seed.json         # 种子数据（已知资料，空白项不编造）
+├── public/
+│   ├── index.html        # SPA 入口（统一侧边栏）
+│   ├── app.js            # 七个模块视图，共享一份 state
+│   └── style.css         # 主粉系样式（源自技能 style-guide）
+├── test/smoke.js         # 冒烟测试
+└── data/                 # 本地数据库 db.json（已 gitignore）
+```
+
+## 模块联动
+
+- 衣橱点「现在就穿这套」→ 角色面板「此刻的穿着」同步，状态足迹追加一条。
+- 场景点「去这个场景」→ 角色位置同步。
+- 相册收录新照片/视频 → 自动关联当时的服装与场景。
+- 声音选定声线 → 同步到角色面板的声音字段。
+- 故事空间开启支线 → 角色状态切到支线设定（地点/氛围）。
+- 备份只导出所选范围的角色资料 JSON，绝不包含任何密钥。
+
+开关默认值：主动找你关、自动备份关、NSFW 关、一人称视角开、自动联动开。
+
+## 环境变量
+
+| 变量 | 说明 |
+|---|---|
+| `PORT` | 服务端口，默认 `3000` |
+| `FISH_API_KEY` | Fish Audio API Key。只从环境变量读取，绝不写进代码或仓库；未设置时声音模块显示「待连接」，试听接口返回 503 |
+| `DATA_FILE` | 数据文件路径，默认 `./data/db.json` |
+
+Fish Audio 模型固定为免费模型 `s3-pro-free`（请求头 `model: s3-pro-free`），代码中不可配置，避免误用付费模型。不绑卡、不充值、不订阅。
+
+本地配置：
+
+```bash
+cp .env.example .env   # 填入 FISH_API_KEY 后用下面的方式启动
+set -a; source .env; set +a; npm start
+```
+
+## API 概览
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/health` | 健康检查 |
+| GET | `/api/state` | 全量状态（七模块共享） |
+| PUT | `/api/character/profile` `/status` `/switches` | 角色资料 / 此刻状态 / 开关 |
+| POST/DELETE | `/api/character/memories` | 关联记忆增删 |
+| GET/POST/PUT | `/api/voice` `/voice/voices` `/voice/current` `/voice/params` | 声线与参数 |
+| POST | `/api/voice/tts` | Fish TTS 试听（需 `FISH_API_KEY`） |
+| POST | `/api/wardrobe` `/wardrobe/:id/wear` `/wardrobe/:id/favorite` | 衣橱 |
+| POST | `/api/album` `/album/:id/favorite` `/album/:id/trash` | 相册 |
+| POST | `/api/scenes` `/scenes/:id/go` | 场景 |
+| POST/DELETE | `/api/stories` `/stories/:id/open` | 故事空间 |
+| PUT/POST | `/api/backup/settings` `/backup/run` | 备份设置与导出 |
+
+## 部署
+
+任何能跑 Node ≥ 18 的环境即可：
+
+```bash
+git clone <仓库地址>
+cd bawan-companion-web
+FISH_API_KEY=<你的密钥> PORT=3000 npm start
+```
+
+注意：`data/db.json` 是单机文件存储，适合个人使用；多实例部署前需换成共享数据库。生产环境建议放在反向代理（Nginx/Caddy）之后并启用 HTTPS，密钥只通过部署平台的环境变量注入。
+
+## 推送 GitHub
+
+```bash
+git remote add origin https://github.com/<你的账号>/bawan-companion-web.git
+git push -u origin main
+```
+
+`.gitignore` 已覆盖 `.env` 与 `data/*.json`，密钥和个人数据不会进仓库。
