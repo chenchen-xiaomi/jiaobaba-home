@@ -85,7 +85,7 @@ function viewCharacter() {
   const now = new Intl.DateTimeFormat('zh-CN',{timeZone:tz,month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
   const row=(k,v)=>`<div class="status-row"><span class="pill-label">${k}</span><span>${esc(v||'—')}</span></div>`;
   const swCard=(key,label)=>`<div class="switch-card"><span>${label}</span><input type="checkbox" data-sw="${key}" ${sw[key]?'checked':''}></div>`;
-  const { slice: mems, pager } = paginate('memories', c.memories, 6);
+  const { slice: mems, pager } = paginate('memories', c.memories, pageSize(4, 3));
   return `<div class="stage stage-character-all">
   <section class="card panel replica-card" data-panel="status">
     <div class="tz-row"><span class="tz-pill">${esc(tz)} ${esc(now)}</span><button class="btn ghost mini" id="set-city">设定城市</button></div>
@@ -430,7 +430,7 @@ function buildThemeBar() {
 }
 
 const RING = [
-  { key: 'status', no: '◉', title: '状态', h: 560, yOff: -40, wide: true },
+  { key: 'status', no: '◉', title: '状态', h: 512, yOff: -30, wide: true },
   { key: 'history', no: '◉', title: '状态足迹', h: 380, yOff: 150, wide: true },
   { key: 'character', no: '01', title: '角色面板', h: 310, yOff: -100 },
   { key: 'voice', no: '02', title: '声音', h: 240, yOff: 80 },
@@ -441,7 +441,7 @@ const RING = [
   { key: 'backup', no: '07', title: '备份', h: 240, yOff: 130 },
   { key: 'memory', no: '◉', title: '记忆', h: 520, yOff: -40, wide: true },
 ];
-let expandedKey = null; // null=全息空间；模块 key 或 history（状态/记忆点开进 character）
+let expandedKey = null, pendingAnchor = null; // null=全息空间；模块 key 或 history（状态/记忆点开进 character）
 let az = 18, azTarget = 18, vel = 0, ringMode = 'idle', snapTo = 18;
 let spread = 1, spreadAnim = null, ringRaf = null, lastTick = 0;
 const isIdle = () => spread === 0 && !spreadAnim;
@@ -614,9 +614,9 @@ function ringSummary(key) {
       ${swRow('主动找你', sw.proactiveEnabled)}${swRow('语音回复', sw.voiceReply)}${swRow('自动联动', sw.autoSync)}`;
     }
     case 'history': return `${winHead('◉', '状态足迹', 'HISTORY')}
-      <span class="tl">${[...c.history].slice(-6).reverse().map((h) =>
-        `<span class="tl-item"><i></i><span class="tl-body"><em>${esc((h.at || '').slice(5, 16).replace('T', ' '))}</em><span>${esc([h.location, h.activity, h.mood, h.outfit].filter(Boolean).join(' · '))}</span></span></span>`).join('')
-        || '<span class="tl-item"><i></i><span class="tl-body"><span class="dim">还没有足迹，换装或去个场景就会记下来。</span></span></span>'}</span>
+      ${c.history.length ? `<span class="tl">${[...c.history].slice(-6).reverse().map((h) =>
+        `<span class="tl-item"><i></i><span class="tl-body"><em>${esc((h.at || '').slice(5, 16).replace('T', ' '))}</em><span>${esc([h.location, h.activity, h.mood, h.outfit].filter(Boolean).join(' · '))}</span></span></span>`).join('')}</span>`
+      : `<span class="tl-empty"><span class="tl-empty-ico">✦</span><strong>还没有足迹</strong><span>换一套衣服，或去一个场景，<br>这里就会记下她去过的地方。</span></span>`}
       <span class="win-foot">展开时间线</span>`;
     case 'character': return `${winHead('01', '角色面板')}
       <span class="win-media single"><span><img src="/assets/figure.webp" alt="" style="object-position:center 12%"></span></span>
@@ -655,16 +655,18 @@ function buildRing() {
   const ring = $('#ring');
   ring.innerHTML = RING.map((d, i) =>
     `<button type="button" class="holo-panel ${d.wide ? 'wide' : ''}" data-ring="${d.key}"
-      style="height:${d.h}px" aria-label="打开${d.no} ${d.title}">${ringSummary(d.key)}</button>`).join('');
+      style="height:${d.key === 'history' && !state.character.history.length ? 292 : d.h}px" aria-label="打开${d.no} ${d.title}">${ringSummary(d.key)}</button>`).join('');
   ring.querySelectorAll('[data-ring]').forEach((el) =>
-    el.onclick = () => openExpanded(
-      el.dataset.ring === 'status' || el.dataset.ring === 'memory' ? 'character' : el.dataset.ring));
+    el.onclick = () => {
+      if (el.dataset.ring === 'memory') pendingAnchor = 'memories';
+      openExpanded(el.dataset.ring === 'status' || el.dataset.ring === 'memory' ? 'character' : el.dataset.ring);
+    });
   ring.querySelectorAll('[data-mood-pick]').forEach((el) =>
     el.onclick = async (e) => { e.stopPropagation();
       await api('PUT', '/api/character/status', { mood: el.dataset.moodPick });
       toast('心情已同步'); reload(); });
   ring.querySelectorAll('[data-open-character]').forEach((el) =>
-    el.onclick = (e) => { e.stopPropagation(); openExpanded('character'); });
+    el.onclick = (e) => { e.stopPropagation(); pendingAnchor = 'memories'; openExpanded('character'); });
   const c = state.character;
   $('#brandName').textContent = c.name;
   $('#npName').textContent = c.name;
@@ -679,6 +681,15 @@ function openExpanded(key) {
   $('#expanded').hidden = false;
   document.body.classList.add('expanded');
   render();
+  if (pendingAnchor) {
+    const target = document.querySelector(`[data-panel="${pendingAnchor}"]`);
+    pendingAnchor = null;
+    if (target) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      target.classList.add('panel-anchor-flash');
+      setTimeout(() => target.classList.remove('panel-anchor-flash'), 1800);
+    }
+  }
 }
 function closeExpanded() {
   expandedKey = null;
